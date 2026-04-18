@@ -1,0 +1,75 @@
+sports_list = [
+    {"name": "Basketball", "category": "Team"},
+    {"name": "Volleyball", "category": "Team"},
+    {"name": "Badminton", "category": "Individual"},
+    {"name": "Chess", "category": "Individual"},
+    {"name": "Table Tennis", "category": "Individual"}
+]
+
+section = input("Class section: ")
+coordinator = input("Coordinator name: ")
+
+print("\n" + "="*40)
+print(f"{'INTRAMURALS -- SPORTS EVENTS':^40}")
+print("="*40)
+for i, sport in enumerate(sports_list, 1):
+    print(f"{i}. {sport['name']:<12} [{sport['category']}]")
+print("="*40)
+
+game_results = []
+total_points = 0
+logged_game_count = 0
+
+for i in range(1, 5):
+    print(f"\n--- GAME {i} ---")
+    try:
+        sport_choice = int(input("Sport number (0 to skip): "))
+    except ValueError:
+        print("Invalid input, skipping slot.")
+        continue
+
+    if sport_choice == 0:
+        continue
+    
+    if 1 <= sport_choice <= 5:
+        selected_sport = sports_list[sport_choice - 1]
+        opponent = input("Opposing section: ")
+        result = input("Result (W/L): ").upper()
+
+        points = 3 if result == "W" else 0
+        total_points += points
+        logged_game_count += 1
+
+        game_results.append({
+            "id": logged_game_count,
+            "sport": selected_sport['name'],
+            "category": selected_sport['category'],
+            "opponent": opponent,
+            "result_text": "WIN" if result == "W" else "LOSS",
+            "points": points
+        })
+    else:
+        print("Invalid sport number. Slot skipped.")
+
+if total_points >= 9:
+    standing = "GOLD CONTENDER"
+elif total_points >= 6:
+    standing = "SILVER PUSH"
+else:
+    standing = "KEEP FIGHTING!"
+
+print("\n" + "="*40)
+print(f"{section} -- GAME RESULTS BOARD")
+print("="*40)
+print(f"Coordinator : {coordinator}")
+print("-" * 40)
+
+for res in game_results:
+    print(f"[{res['id']}] {res['sport']:<12} [{res['category']}]")
+    print(f"    vs {res['opponent']:<8} | Result: {res['result_text']:<5} | Points: {res['points']}")
+    print()
+
+print("-" * 40)
+print(f"Total Points   : {total_points}")
+print(f"Standing       : {standing}")
+print("="*40)
